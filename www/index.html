@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>พิมพ์เอกสาร</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Sarabun', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: #f1f5f9; color: #1e293b; display: flex; flex-direction: column; height: 100vh; }
+
+    header {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: white;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    .header-actions { display: flex; gap: 8px; }
+    .btn {
+      border: none; border-radius: 8px; padding: 7px 12px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .btn-light { background: rgba(255,255,255,0.2); color: white; }
+    .btn-light:active { background: rgba(255,255,255,0.35); }
+    .btn-save { background: #ffffff; color: #0f766e; }
+
+    .toolbar {
+      background: white;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      align-items: center;
+    }
+    .tool-btn {
+      background: #f8fafc; border: 1px solid #cbd5e1; color: #334155;
+      border-radius: 6px; padding: 5px 10px; font-size: 14px; min-width: 34px; cursor: pointer;
+    }
+    .tool-btn:active { background: #e2e8f0; }
+
+    .doc-container {
+      flex: 1; display: flex; flex-direction: column; padding: 12px; overflow: hidden;
+    }
+    #docTitle {
+      width: 100%; border: none; background: white; padding: 12px 14px;
+      font-size: 18px; font-weight: 700; border-radius: 10px 10px 0 0;
+      border-bottom: 1px solid #e2e8f0; outline: none; color: #0f172a;
+    }
+    #editor {
+      flex: 1; background: white; padding: 14px; font-size: 16px; line-height: 1.7;
+      border-radius: 0 0 10px 10px; overflow-y: auto; outline: none;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    #editor:empty:before {
+      content: attr(data-placeholder); color: #94a3b8;
+    }
+
+    footer {
+      background: white; border-top: 1px solid #e2e8f0;
+      padding: 8px 14px; font-size: 13px; color: #64748b;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      z-index: 100; justify-content: center; align-items: flex-end;
+    }
+    .modal.show { display: flex; }
+    .modal-content {
+      background: white; width: 100%; max-height: 75vh; border-radius: 18px 18px 0 0;
+      padding: 16px; display: flex; flex-direction: column;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 10px;
+    }
+    .doc-list { overflow-y: auto; list-style: none; margin: 0; padding: 0; }
+    .doc-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 8px;
+    }
+    .doc-info { flex: 1; cursor: pointer; }
+    .doc-info strong { display: block; font-size: 16px; color: #0f172a; }
+    .doc-info small { color: #64748b; font-size: 12px; }
+    .del-btn {
+      background: #fee2e2; color: #dc2626; border: none;
+      padding: 6px 10px; border-radius: 6px; font-size: 13px; margin-left: 8px;
+    }
+    .toast {
+      position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: white; padding
