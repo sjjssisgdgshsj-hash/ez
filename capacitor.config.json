@@ -1,0 +1,6 @@
+{
+  "appId": "com.doc.editor",
+  "appName": "พิมพ์เอกสาร",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
